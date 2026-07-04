@@ -1,0 +1,70 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Skeleton shapes */
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--skeleton-base);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--skeleton-base);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.line {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--skeleton-base);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.tag {
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--skeleton-base);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.contentBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Line widths */
+.w12 { width: 12%; }
+.w15 { width: 15%; }
+.w20 { width: 20%; }
+.w30 { width: 30%; }
+.w40 { width: 40%; }
+.w60 { width: 60%; }
+.w70 { width: 70%; }
+.w80 { width: 80%; }
+.w90 { width: 90%; }
+.wFull { width: 100%; }
+
+@keyframes pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.45; }
+  100% { opacity: 1; }
+}

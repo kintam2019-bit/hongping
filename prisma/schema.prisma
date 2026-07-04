@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id          String   @id // slug, e.g. "hkbn", "hangseng-bank"
+  name        String
+  category    String
+  description String?  // 簡短描述（一句話介紹）
+  address     String?
+  phone       String?
+  website     String?
+  about       String?  // 詳細介紹（Markdown / 多行文字）
+  logoUrl     String?  // Supabase Storage publicUrl
+  createdAt   DateTime @default(now())
+
+  reviews Review[]
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  companyId String
+  author    String
+  rating    Int
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}

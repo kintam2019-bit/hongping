@@ -1,0 +1,288 @@
+/* ===== SearchBar ===== */
+
+.wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+}
+.wrapperLarge {
+  max-width: 520px;
+}
+
+/* ── Input ── */
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.inputIcon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.input {
+  width: 100%;
+  padding: var(--space-2) var(--space-4) var(--space-2) calc(var(--space-3) + 24px);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: var(--text-body);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  min-height: 38px;
+}
+.input::placeholder {
+  color: var(--text-tertiary);
+}
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.inputLarge {
+  padding: var(--space-3) var(--space-5) var(--space-3) calc(var(--space-4) + 36px);
+  border-radius: var(--radius-lg);
+  min-height: 52px;
+  font-size: var(--text-h6);
+}
+/* Hide native search clear */
+.input::-webkit-search-decoration,
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-results-button,
+.input::-webkit-search-results-decoration {
+  display: none;
+}
+
+/* Clear button */
+.clearBtn {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.clearBtn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.clearBtnLarge {
+  width: 32px;
+  height: 32px;
+  right: var(--space-3);
+}
+
+/* ── Dropdown ── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: dropdownIn 150ms ease;
+}
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) 0;
+  max-height: 380px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Scrollbar styling */
+.list::-webkit-scrollbar {
+  width: 6px;
+}
+.list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.list::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 3px;
+}
+.list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ── Result item ── */
+.resultItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  user-select: none;
+}
+.resultItem:hover,
+.resultItem.active {
+  background: var(--primary-bg);
+}
+
+.resultMain {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 1;
+}
+.resultName {
+  font-size: var(--text-body);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.categoryTag {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  background: var(--bg-secondary);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.resultMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+.resultRating {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--star);
+  white-space: nowrap;
+}
+.resultCount {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* ── Highlight ── */
+.highlight {
+  background: oklch(0.72 0.14 85 / 0.3);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: var(--font-semibold);
+}
+[data-theme="dark"] .highlight {
+  background: oklch(0.80 0.14 85 / 0.25);
+  color: inherit;
+}
+
+/* ── Create new ── */
+.createItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  transition: background var(--transition-fast);
+  user-select: none;
+}
+.createItem:hover,
+.createItem.active {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+.createIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  flex-shrink: 0;
+}
+.createQuery {
+  color: var(--text-primary);
+  font-weight: var(--font-semibold);
+}
+
+/* ── Status / empty / loading ── */
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4);
+  font-size: var(--text-body);
+  color: var(--text-tertiary);
+  justify-content: center;
+  user-select: none;
+}
+@keyframes statusSpin {
+  to { transform: rotate(360deg); }
+}
+.statusSpinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-primary);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: statusSpin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border-secondary);
+  margin: var(--space-1) 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .wrapper {
+    max-width: 100%;
+    flex-basis: 100%;
+    order: 3;
+  }
+  .dropdown {
+    left: 0;
+    right: 0;
+  }
+}

@@ -1,0 +1,188 @@
+/* ===== Design System — 評．香港 ===== */
+/* OKLCH colour space · Inter · 4px spacing · Fluid type */
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* --- Custom Properties --- */
+:root {
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs:    clamp(0.75rem,  0.625rem + 0.25vw,  0.875rem);
+  --text-body:  clamp(0.9375rem, 0.875rem + 0.125vw, 1rem);
+  --text-h6:    clamp(1rem,     0.875rem + 0.25vw,  1.125rem);
+  --text-h5:    clamp(1.125rem, 0.9375rem + 0.375vw, 1.25rem);
+  --text-h4:    clamp(1.25rem,  1rem + 0.5vw,        1.5rem);
+  --text-h3:    clamp(1.5rem,   1.125rem + 0.75vw,   2rem);
+  --text-h2:    clamp(1.75rem,  1.25rem + 1vw,       2.5rem);
+  --text-h1:    clamp(2.25rem,  1.5rem + 1.5vw,      3.5rem);
+
+  --font-light:   300;
+  --font-regular: 400;
+  --font-medium:  500;
+  --font-semibold: 600;
+  --font-bold:    700;
+  --lh-tight:  1.2;
+  --lh-normal: 1.6;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* Max content width */
+  --content-max: 1120px;
+}
+
+/* --- Light Theme (OKLCH) --- */
+[data-theme="light"] {
+  --bg-primary:    oklch(0.98 0.008 255);
+  --bg-secondary:  oklch(0.95 0.012 255);
+  --bg-card:       oklch(1 0 0);
+  --bg-elevated:   oklch(0.97 0.006 255);
+  --bg-inverse:    oklch(0.14 0.015 255);
+
+  --text-primary:   oklch(0.15 0.01 260);
+  --text-secondary: oklch(0.45 0.02 260);
+  --text-tertiary:  oklch(0.60 0.015 260);
+  --text-on-primary: oklch(0.97 0.005 260);
+  --text-on-accent:  oklch(0.12 0.01 260);
+  --text-inverse:   oklch(0.92 0.008 260);
+
+  --border-primary: oklch(0.88 0.015 260);
+  --border-secondary: oklch(0.92 0.01 260);
+
+  --primary:         oklch(0.42 0.12 265);
+  --primary-hover:   oklch(0.38 0.14 265);
+  --primary-active:  oklch(0.34 0.15 265);
+  --primary-bg:      oklch(0.92 0.04 265);
+  --primary-border:  oklch(0.80 0.06 265);
+
+  --star:            oklch(0.72 0.14 85);
+  --star-bg:         oklch(0.90 0.06 85);
+
+  --accent:          oklch(0.55 0.14 150);
+  --accent-hover:    oklch(0.50 0.16 150);
+  --accent-active:   oklch(0.46 0.18 150);
+
+  --skeleton-base:  oklch(0.93 0.01 260);
+  --skeleton-shine: oklch(0.96 0.008 260);
+
+  --disabled-bg:    oklch(0.92 0.008 260);
+  --disabled-text:  oklch(0.70 0.015 260);
+  --focus-ring:     oklch(0.42 0.12 265 / 0.35);
+
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.04), 0 1px 4px oklch(0 0 0 / 0.06);
+  --shadow-md: 0 4px 6px oklch(0 0 0 / 0.04), 0 2px 12px oklch(0 0 0 / 0.08);
+  --shadow-lg: 0 8px 24px oklch(0 0 0 / 0.06), 0 4px 16px oklch(0 0 0 / 0.10);
+
+  color-scheme: light;
+}
+
+/* --- Dark Theme (OKLCH) --- */
+[data-theme="dark"] {
+  --bg-primary:    oklch(0.14 0.012 260);
+  --bg-secondary:  oklch(0.18 0.015 260);
+  --bg-card:       oklch(0.20 0.015 260);
+  --bg-elevated:   oklch(0.22 0.018 260);
+  --bg-inverse:    oklch(0.97 0.005 255);
+
+  --text-primary:   oklch(0.92 0.008 260);
+  --text-secondary: oklch(0.70 0.01 260);
+  --text-tertiary:  oklch(0.55 0.012 260);
+  --text-on-primary: oklch(0.97 0.005 260);
+  --text-on-accent:  oklch(0.12 0.01 260);
+  --text-inverse:   oklch(0.15 0.01 260);
+
+  --border-primary: oklch(0.32 0.018 260);
+  --border-secondary: oklch(0.28 0.015 260);
+
+  --primary:         oklch(0.60 0.13 265);
+  --primary-hover:   oklch(0.64 0.14 265);
+  --primary-active:  oklch(0.68 0.15 265);
+  --primary-bg:      oklch(0.28 0.06 265);
+  --primary-border:  oklch(0.40 0.08 265);
+
+  --star:            oklch(0.80 0.14 85);
+  --star-bg:         oklch(0.35 0.06 85);
+
+  --accent:          oklch(0.62 0.15 150);
+  --accent-hover:    oklch(0.66 0.16 150);
+  --accent-active:   oklch(0.70 0.17 150);
+
+  --skeleton-base:  oklch(0.24 0.015 260);
+  --skeleton-shine: oklch(0.28 0.018 260);
+
+  --disabled-bg:    oklch(0.28 0.012 260);
+  --disabled-text:  oklch(0.50 0.015 260);
+  --focus-ring:     oklch(0.60 0.13 265 / 0.40);
+
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.20), 0 1px 4px oklch(0 0 0 / 0.25);
+  --shadow-md: 0 4px 6px oklch(0 0 0 / 0.20), 0 2px 12px oklch(0 0 0 / 0.30);
+  --shadow-lg: 0 8px 24px oklch(0 0 0 / 0.25), 0 4px 16px oklch(0 0 0 / 0.35);
+
+  color-scheme: dark;
+}
+
+/* --- Base --- */
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-family);
+  font-size: var(--text-body);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: var(--primary-hover); }
+
+img { display: block; max-width: 100%; }
+
+/* --- Utility --- */
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* --- Skeleton pulse keyframe --- */
+@keyframes skeleton-pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
